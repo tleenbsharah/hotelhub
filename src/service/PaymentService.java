@@ -32,6 +32,10 @@ public class PaymentService {
     public String getActiveProvider() {
         return activeProvider;
     }
+    
+        public boolean hasPayment(int bookingId) {
+        return records.containsKey(bookingId);
+    }
 
     public PaymentResult pay(Booking booking) {
         PaymentGateway gateway = gateways.get(activeProvider);
