@@ -35,6 +35,12 @@ public class Booking {
     public Money getTotalPrice() { return totalPrice; }
     public BookingStatus getStatus() { return state.status(); }
 
+    /** Snapshot of the current state (state objects are stateless, so it is safe to keep). Used by Command undo. */
+    public BookingState getState() { return state; }
+
+    /** Puts a previously taken snapshot back. Only the undo logic should call this. */
+    public void restoreState(BookingState previous) { this.state = previous; }
+
     public void pay()                       { state = state.pay(); }
     public void checkIn(LocalDate today)    { state = state.checkIn(today, dates.getCheckIn()); }
     public void checkOut()                  { state = state.checkOut(); }
